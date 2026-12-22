@@ -9,6 +9,7 @@
    "card": "#8ae3",
    "ranks": ["경찰청장", "총경", "경정", "경감", "경위", "경사", "경장", "팀장", "순경", "교육생", "견", "중간 퇴직"],
    "rankNotes": {"팀장": "RP계급"},
+   "rankIcons": {"경찰청장": "assets/ranks/1.png", "총경": "assets/ranks/2.png", "경정": "assets/ranks/3.png", "경감": "assets/ranks/4.png", "경위": "assets/ranks/5.png", "경사": "assets/ranks/6.png", "경장": "assets/ranks/7.png", "팀장": "assets/ranks/8.png", "순경": "assets/ranks/8.png", "교육생": "assets/ranks/9.png"},
    "x": 0,
    "y": 0
   },
