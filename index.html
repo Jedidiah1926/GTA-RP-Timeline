@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>봉누도 직급표 타임라인</title>
 <meta name="claude:search" content="GTA RP 서버의 여러 조직 직급표를 피그마 같은 무한 보드 위에 펼쳐 두고, 상단 타임라인 바로 날짜를 재생하는 뷰어. 재생하면 인물 카드가 조직 사이와 직급 칸 사이를 부드럽게 이동하고, 보드는 드래그와 확대·축소로 자유롭게 둘러볼 수 있다. 옆 패널에는 날짜별 전체 타임라인과 인물별 타임라인이 있어 누르면 그 시점으로 이동한다.">
-<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--g:#6d4ce0;--gd:#5238b8;--bg:light-dark(#f4f4f7,#111218);--dot:light-dark(#00000012,#ffffff10);--panel:light-dark(#fff,#1a1c25);--sub:light-dark(#f3f5f2,#161821);--ink:light-dark(#141814,#e9ebf3);--mute:light-dark(#5d6073,#9a9fb3);--line:light-dark(#d7d9e3,#2d303f);--up:light-dark(#1f8a1d,#5fd35b);--down:light-dark(#c42b2b,#ff6b6b);--mv:light-dark(#2f6fd6,#6aa4ff)}
+:root{color-scheme:light dark;--g:#288d26;--gd:#1d6a1c;--bg:light-dark(#f4f4f7,#111218);--dot:light-dark(#00000012,#ffffff10);--panel:light-dark(#fff,#1a1c25);--sub:light-dark(#f3f5f2,#161821);--ink:light-dark(#141814,#e9ebf3);--mute:light-dark(#5d6073,#9a9fb3);--line:light-dark(#d7d9e3,#2d303f);--up:light-dark(#1f8a1d,#5fd35b);--down:light-dark(#c42b2b,#ff6b6b);--mv:light-dark(#2f6fd6,#6aa4ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
-h1,h2,h3{font-family:inherit;font-weight:700;line-height:1.2;margin:0;letter-spacing:-.02em}
+body{margin:0;letter-spacing:0;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+h1,h2,h3{font-family:inherit;font-weight:700;line-height:1.2;margin:0;letter-spacing:0}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
@@ -31,22 +32,22 @@ button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--
 .ib[data-tip]:hover::after,.ib[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:50%;transform:translateX(50%);white-space:nowrap;background:#1b1d28;color:#e9ebf3;font-size:12px;font-weight:600;padding:5px 9px;border-radius:7px;pointer-events:none;box-shadow:0 4px 14px #0008}
 .transport{display:flex;align-items:center;gap:2px}
 #play{width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;margin:0 4px}
-#play:hover{background:#8467ee}
+#play:hover{background:#31a52e}
 #play .i-pause,#play.on .i-play{display:none}#play.on .i-pause{display:block}
 .tl{position:relative;height:46px;cursor:pointer;touch-action:none;outline-offset:6px;border-radius:6px}
 .rail{position:absolute;left:0;right:0;top:16px;height:6px;border-radius:3px;background:#252836;overflow:hidden}
-.fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#5238b8,#9b82f5);border-radius:3px}
+.fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#1d6a1c,#3cb33a);border-radius:3px}
 #ticks{position:absolute;left:0;right:0;top:16px;height:6px;pointer-events:none}
 #ticks i{position:absolute;top:1px;width:4px;height:4px;border-radius:50%;background:#5a5f74;transform:translateX(-50%);transition:background .3s}
-#ticks i.past{background:#ece6ff}
-.knob{position:absolute;top:10px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #6d4ce055,0 2px 8px #0009;transform:translateX(-50%);transition:box-shadow .15s;pointer-events:none}
-.tl:hover .knob,.tl.drag .knob{box-shadow:0 0 0 7px #6d4ce066,0 2px 8px #0009}
+#ticks i.past{background:#e9f7e8}
+.knob{position:absolute;top:10px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #288d2655,0 2px 8px #0009;transform:translateX(-50%);transition:box-shadow .15s;pointer-events:none}
+.tl:hover .knob,.tl.drag .knob{box-shadow:0 0 0 7px #288d2666,0 2px 8px #0009}
 .months{position:absolute;left:0;right:0;top:29px;height:14px;pointer-events:none}
 .months span{position:absolute;font-size:11px;color:#767b90;transform:translateX(-50%);white-space:nowrap}
 .hov{position:absolute;top:36px;transform:translateX(-50%);background:#1b1d28;color:#e9ebf3;font-size:12px;font-weight:600;padding:4px 8px;border-radius:7px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 4px 14px #0008}
 .tl:hover .hov{opacity:1}
 .now{text-align:right;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
-.now b{display:block;font:700 24px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.01em}
+.now b{display:block;font:700 24px "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:.01em}
 .now small{display:block;font-size:12px;color:#868ba0;margin-top:5px;font-weight:600}
 .tools{display:flex;align-items:center;gap:2px;padding-left:14px;border-left:1px solid #252836;position:relative}
 .pop{position:absolute;top:calc(100% + 12px);right:0;width:250px;background:#161821;border:1px solid #2b2e3d;border-radius:14px;padding:14px;box-shadow:0 14px 40px #000a;display:grid;gap:14px;font-size:14px}
@@ -54,7 +55,7 @@ button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--
 .pop .lbl{font-size:12px;color:#868ba0;margin-bottom:6px;font-weight:600}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:#0d0e14;border-radius:10px;padding:3px}
 .seg button{min-height:34px;border:0;border-radius:8px;background:transparent;color:#aeb3c4;font-size:14px;padding:0}
-.seg button[aria-pressed=true]{background:#6d4ce0;color:#fff}
+.seg button[aria-pressed=true]{background:#288d26;color:#fff}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
 .sw input{appearance:none;width:40px;height:24px;border-radius:12px;background:#2d3040;position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
 .sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
@@ -96,12 +97,12 @@ button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
 .frame{position:absolute;width:560px;background:var(--panel);border:3px solid var(--oc);box-shadow:0 12px 32px light-dark(#0000001a,#0008)}
 .fhead{background:var(--oc);color:#fff;display:flex;align-items:center;justify-content:center;padding:18px 14px;cursor:move;border-bottom:1px solid color-mix(in srgb,var(--oc),#fff 22%)}
-.fhead h2{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.fhead h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .fhead small{font-size:14px;font-weight:500;opacity:.75}
 .frame.free{--oc:light-dark(#8d8d88,#55554f);border-style:dashed}
 .tier{display:grid;grid-template-columns:160px minmax(0,1fr);border-top:1px solid color-mix(in srgb,var(--oc),#fff 22%)}
 .tier:first-child{border-top:0}
-.tier h3{background:var(--oc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:14px 10px;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.tier h3{background:var(--oc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:14px 10px;font-size:18px;font-weight:700;letter-spacing:-.01em}
 .tier h3 small{font-size:12px;font-weight:500;opacity:.7}
 .free .tier{grid-template-columns:minmax(0,1fr)}
 .slots{display:flex;flex-wrap:wrap;gap:6px;align-content:center;align-items:center;min-height:74px;padding:12px 16px;background:var(--panel);border-top:1px solid var(--line);margin-top:-1px}
@@ -171,7 +172,7 @@ button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--
 .back:hover{color:var(--ink)}
 .phead{padding:14px 16px;border-radius:12px;background:var(--oc,var(--sub));color:#fff;margin-bottom:16px}
 .phead.free{--oc:light-dark(#8d8d88,#55554f)}
-.phead h2{font-size:24px;font-weight:800}
+.phead h2{font-size:24px;font-weight:700}
 .phead .rnl{color:#cfe2ff;font-size:15px}
 .phead p{margin:6px 0 0;font-size:14px;opacity:.85}
 .phead .stats{display:flex;gap:14px;margin-top:10px;font-size:13px;opacity:.9}
