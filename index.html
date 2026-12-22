@@ -114,9 +114,8 @@ button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--
 .red .card .rn{display:block}
 .rnl{color:light-dark(#2f6fd6,#7fb0ff);font-weight:500}
 .card.moving{z-index:30}
-.card.up,.card.new{background:color-mix(in srgb,var(--up) 30%,var(--panel));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--up) 70%,transparent)}
-.card.down{background:color-mix(in srgb,var(--down) 26%,var(--panel));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--down) 70%,transparent)}
-.card.mv{background:color-mix(in srgb,var(--mv) 28%,var(--panel));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mv) 70%,transparent)}
+.card[data-k]{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 55%,transparent)}
+.card[data-k]::before{content:attr(data-t);order:-1;font-size:12px;font-weight:700;line-height:1.2;margin-bottom:2px;color:var(--ink);opacity:.8}
 .legend{position:absolute;left:12px;bottom:62px;display:flex;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;box-shadow:0 6px 20px light-dark(#0f1a0f14,#0005);font-size:12px;color:var(--mute);z-index:5}
 .legend span{display:flex;align-items:center;gap:5px}.legend i{width:14px;height:14px;border-radius:4px}
 #world.dim .card:not(.sel){opacity:.35}
@@ -140,7 +139,7 @@ button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--
 .pbody{flex:1;overflow:auto;padding:14px 16px 40px;scroll-behavior:smooth}
 .pv[hidden]{display:none}
 .empty{color:var(--mute);font-size:14px}
-.t-up{color:var(--up);font-weight:700}.t-down{color:var(--down);font-weight:700}.t-new{color:var(--up);font-weight:700}.t-mv{color:var(--mv);font-weight:700}.t-in{color:var(--mute);font-weight:700}
+.t-up,.t-down,.t-new,.t-mv{color:var(--ink);font-weight:700}.t-in{color:var(--mute);font-weight:700}
 /* 세로 타임라인 */
 .tline{list-style:none;margin:0;padding:0;position:relative}
 .tline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
@@ -158,7 +157,7 @@ button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--
 .grp:hover .ev{background:light-dark(#ececea,#20201f)}
 .ev .n{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .ev .k{font-weight:700}
-.k-up,.k-new{--k:var(--up)}.k-down,.k-out{--k:var(--down)}.k-mv{--k:var(--mv)}
+.k-up,.k-new,.k-down,.k-out,.k-mv{--k:var(--ink)}
 .rnl{color:light-dark(#1a6fd6,#7fb0ff);font-weight:500}
 /* 인물 */
 .search{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--sub);padding:0 12px;margin-bottom:10px}
@@ -188,7 +187,7 @@ button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--
  <div id="main">
   <div id="stage" aria-label="조직 보드. 드래그로 이동, Ctrl+휠이나 두 손가락으로 확대·축소"><div id="world"></div></div>
   <div class="zoom"><button class="zb" id="zout" aria-label="축소" title="축소"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><span id="zlab">100%</span><button class="zb" id="zin" aria-label="확대" title="확대"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button><i class="zsep"></i><button class="zb" id="zfit" aria-label="화면에 맞춤" title="화면에 맞춤 (Ctrl+0)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/></svg></button></div>
-  <div class="legend" aria-label="카드 색 뜻"><span><i style="background:color-mix(in srgb,var(--up) 40%,var(--panel))"></i>합류·승진</span><span><i style="background:color-mix(in srgb,var(--down) 40%,var(--panel))"></i>강등·탈퇴</span><span><i style="background:color-mix(in srgb,var(--mv) 40%,var(--panel))"></i>이적</span></div>
+  <div class="legend" aria-label="카드 표시 뜻"><span><b>＋</b> 합류</span><span><b>▲</b> 승진</span><span><b>▼</b> 강등</span><span><b>－</b> 탈퇴</span><span><b>⇄</b> 이적</span></div>
    <div id="drop" hidden><div>JSON 파일을 놓으면 그 데이터로 바뀌어요</div></div>
   <div id="toast" role="status"></div>
  </div>
@@ -297,6 +296,7 @@ index();
 const evDays=()=>EVDAYS;
 function rIdx(org,rank){const o=orgById(org);return o?o.ranks.indexOf(rank):-1}
 function stateAt(day){const lim=dateAt(day),m=new Map();for(const e of SORTED){if(e.date>lim)break;m.set(e.name,{org:e.org,rank:e.rank})}return m}
+const TAG={new:'＋ 합류',up:'▲ 승진',down:'▼ 강등',out:'－ 탈퇴',mv:'⇄ 이적'};
 function kindOf(e,p){
   if(e.org===FREE)return p&&p.org!==FREE?'out':'in';
   if(!p||p.org===FREE)return 'new';
@@ -309,10 +309,10 @@ function evText(e,withName){
   const p=PREV.get(e.i),k=kindOf(e,p),who=withName?`<span class="k">${nm(e.name)}</span> `:'';
   const o=esc(orgName(e.org)),po=p?esc(orgName(p.org)):'';
   switch(k){
-    case 'out':return `<span class="t-down">탈퇴</span> ${who}${po} → 무소속`;
+    case 'out':return `<span class="t-down">－ 탈퇴</span> ${who}${po} → 무소속`;
     case 'in':return `<span class="t-in">등장</span> ${who}무소속`;
-    case 'new':return `<span class="t-new">합류</span> ${who}${o} <b>${esc(e.rank)}</b>`;
-    case 'mv':return `<span class="t-mv">이적</span> ${who}${po} → ${o} <b>${esc(e.rank)}</b>`;
+    case 'new':return `<span class="t-new">＋ 합류</span> ${who}${o} <b>${esc(e.rank)}</b>`;
+    case 'mv':return `<span class="t-mv">⇄ 이적</span> ${who}${po} → ${o} <b>${esc(e.rank)}</b>`;
     default:return `<span class="t-${k}">${k==='up'?'▲ 승진':'▼ 강등'}</span> ${who}${o} ${esc(p.rank)} → <b>${esc(e.rank)}</b>`;
   }
 }
@@ -354,7 +354,7 @@ function renderBoard(){
   }
   for(const n of now.keys()){
     const c=cards.get(n);if(!c?.isConnected)continue;let k=kinds.get(n)||'';if(k==='out')k='down';if(k==='in')k='';
-    c.className=`card ${k} ${focus===n?'sel':''}`;
+    c.className=`card ${k} ${focus===n?'sel':''}`;const k0=kinds.get(n)||'';if(k0&&k0!=='in'){c.dataset.k=k0;c.dataset.t=TAG[k0]}else{delete c.dataset.k;delete c.dataset.t}
     if(reduce)continue;
     const a=before.get(n),b=c.getBoundingClientRect();
     c.getAnimations().forEach(x=>x.cancel());
